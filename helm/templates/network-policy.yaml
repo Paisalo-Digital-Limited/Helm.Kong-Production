@@ -167,7 +167,7 @@ spec:
   # Allow Kong to reach the prod ERP APIs in prod-erp-services on port 8080:
   # pdl-abf-api, pdl-authentication-api, pdl-collection-api, pdl-ficaseservice-api,
   # pdl-hrmsservices-api, pdl-managementservice-api, pdl-master-api,
-  # pdl-mobilecolending-api, pdl-reportservice-api, pdl-sod-eod-api
+  # pdl-mobilecolending-api, pdl-publicapp-api, pdl-reportservice-api, pdl-sod-eod-api
   - to:
     - namespaceSelector:
         matchLabels:
