@@ -631,42 +631,6 @@ kong:
             - nbfc
             - leadsdashboard
 
-    # ── PDL PUBLIC APP LEADS DASHBOARD UI ────────────────────────────────────────
-    # Public URL: https://finone.paisalo.in/leadsdashboard
-    # Kong egress to prod-erp-ui allows TCP/3000 only (not 80).
-    - name: pdl-publicappleadsdashboard-ui-service
-      url: http://pdl-publicappleadsdashboard-ui.prod-erp-ui.svc.cluster.local:3000
-      protocol: http
-      port: 3000
-      retries: 3
-      connectTimeout: 60000
-      writeTimeout: 180000
-      readTimeout: 180000
-      tags:
-        - production
-        - nbfc
-        - leadsdashboard
-        - ui
-      routes:
-        - name: pdl-publicappleadsdashboard-ui-route
-          paths:
-            - /leadsdashboard
-          stripPath: false
-          methods:
-            - GET
-            - POST
-            - PUT
-            - DELETE
-            - PATCH
-            - OPTIONS
-            - HEAD
-          preserveHost: true
-          regexPriority: 0
-          tags:
-            - production
-            - nbfc
-            - leadsdashboard
-
     # ── REACT ERP UI ─────────────────────────────────────────────────────────────
     # Public URL: https://finone.paisalo.in/erp
     # React package.json homepage is /erp, so Kong must keep that prefix.
@@ -932,12 +896,6 @@ kong:
           limits:
             second: 1000
             minute: 50000
-            hour: 100000
-            day: 1000000
-        - name: pdl-publicappleadsdashboard-ui-service
-          limits:
-            second: 1000
-            minute: 10000
             hour: 100000
             day: 1000000
         - name: react-erp-ui-service
